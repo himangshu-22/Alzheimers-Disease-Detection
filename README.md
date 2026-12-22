@@ -6,6 +6,17 @@ Explore a two-stage XGBoost classifier using four synthetic EEG recordings. Choo
 
 > Educational simulation only. The demo models learn artificial labels from generated signals. The labels do not establish a diagnosis, estimate medical risk or demonstrate performance on real recordings.
 
+## Dashboard Screenshots
+
+### Main Dashboard
+![Main Dashboard](screenshots/dashboard.png)
+
+### Classification Results
+![Classification Results](screenshots/classification.png)
+
+### EEG Visualization
+![EEG Visualization](screenshots/eeg_visualization.png)
+
 ## Try the four examples
 
 | Sample | Screening vote | Severity vote |
