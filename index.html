@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEG Lab · Alzheimer’s classification demo</title>
+<meta name="description" content="Explore two-stage XGBoost classification using four synthetic EEG recordings. Educational simulation only.">
+<meta name="theme-color" content="#102336">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h4l3-9 5 18 3-12 2 3h3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></symbol>
+</svg>
+<header><nav class="wrap">
+<div class="brand"><img src="icon.svg" width="37" height="37" alt="">EEG Lab</div>
+<div class="navlinks"><button class="link" id="help"><svg><use href="#info"/></svg>How it works</button>
+<button class="primary" id="report"><svg><use href="#dl"/></svg><span>Export report</span></button></div>
+</nav></header>
+<main class="wrap">
+<div class="intro"><div class="title"><h1>Alzheimer’s EEG classification</h1><span class="tag">Synthetic demo</span></div>
+<p>Explore how two XGBoost models classify a simulated EEG recording. For education only.</p></div>
+<div class="chooser">
+<div id="samples" role="group" aria-label="Choose a synthetic sample"></div>
+<button class="secondary" id="csv"><svg><use href="#dl"/></svg>Sample CSV</button>
+</div>
+<noscript>This interactive demo requires JavaScript.</noscript>
+<p role="alert" id="error" hidden>We couldn’t load the samples. Refresh the page and try again.</p>
+<section class="workspace">
+<div class="signal panel">
+<div class="heading"><h2><svg><use href="#wave"/></svg>EEG signal</h2><span class="meta">6 channels <i></i> 128 Hz</span></div>
+<div id="plot"><canvas id="trace" role="img" aria-label="Six synthetic EEG channels. Click the chart or use the slider to inspect a one-second window."></canvas></div>
+<div class="player">
+<button id="toggle" aria-label="Play signal" title="Play signal"><svg><use id="playicon" href="#play"/></svg></button>
+<span class="time" id="clock">00:00</span>
+<input aria-label="Selected second" id="scrub" type="range" min="0" max="23" value="0" step="1">
+<span class="time total">00:24</span>
+</div>
+</div>
+<div class="panel result" aria-live="polite" aria-atomic="true">
+<div class="heading"><h2><svg><use href="#list"/></svg>Model output</h2><span id="nwin">24 windows</span></div>
+<div class="results" id="output"></div>
+</div>
+</section>
+<section class="panel features">
+<div class="featurehead"><div><h2><svg><use href="#grid"/></svg>Feature explorer</h2>
+<p>Band power for one second of the recording, in simulated units.</p></div>
+<div class="stepper"><button id="prev" aria-label="Previous window"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><span id="window">00:00–00:01</span><button id="next" aria-label="Next window"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Band</th><th>F3</th><th>F4</th><th>C3</th><th>C4</th><th>P3</th><th>P4</th></tr></thead>
+<tbody id="powers"></tbody>
+</table></div>
+</section>
+<footer><span>All signals and model labels are synthetic. This demo cannot diagnose a medical condition.</span><button class="link" id="method">Model details</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="guide"><div class="dialoghead"><h2 id="guide">How it works</h2><button class="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<p>Choose a sample, then press play or select a second on the signal chart. The feature table follows the selected second. The model output always describes the whole recording.</p>
+<h3>Six channels, 18 features</h3><p>Each sample contains 24 seconds of generated signals. For each second, we sum spectral power in three frequency bands for each channel. That gives the models 18 numbers per window. Download the sample CSV to inspect all 24 rows.</p>
+<h3>Two stages of voting</h3><p>Stage 1 counts votes for control or an Alzheimer’s pattern. When the Alzheimer’s pattern wins, stage 2 classifies all 24 windows as mild, moderate or severe. The most votes determine the displayed class. A tie is inconclusive.</p>
+<h3>What the results mean</h3><p>Both XGBoost models were trained on artificial patterns with labels chosen for this demonstration. They run in this browser, independently of the original research models. Vote counts show agreement across windows. They do not measure a person’s risk, diagnostic confidence or model accuracy.</p>
+</dialog>
+</body></html>

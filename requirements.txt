@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+joblib
+plotly
+matplotlib
+scikit-learn
+imbalanced-learn
+xgboost
+-r requirements-demo.txt
