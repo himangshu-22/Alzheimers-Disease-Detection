@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import joblib
@@ -18,7 +19,8 @@ from xgboost import XGBClassifier
 # =====================================================
 # DATASET PATH
 # =====================================================
-base_path = r"D:\ADProject2\Dataset\Final dataset"
+PROJECT_DIR = Path(__file__).resolve().parent
+base_path = PROJECT_DIR / "Dataset" / "Final dataset"
 
 healthy_folder = "1-Healthy"
 
@@ -290,12 +292,12 @@ plt.show()
 # =====================================================
 joblib.dump(
     model,
-    r"D:\ADProject2\final_xgboost_model.pkl"
+    PROJECT_DIR / "final_xgboost_model.pkl"
 )
 
 joblib.dump(
     scaler,
-    r"D:\ADProject2\final_scaler.pkl"
+    PROJECT_DIR / "final_scaler.pkl"
 )
 
 print("\n🏆 FINAL DEPLOYMENT MODEL SAVED!")

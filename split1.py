@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import KFold
@@ -6,8 +7,9 @@ from sklearn.model_selection import KFold
 # =====================================================
 # PATHS
 # =====================================================
-base_path = r"D:\alzymerproject\Dataset\Final dataset"
-save_base = r"D:\ADProject2\CV_FOLDS"
+PROJECT_DIR = Path(__file__).resolve().parent
+base_path = PROJECT_DIR / "Dataset" / "Final dataset"
+save_base = PROJECT_DIR / "CV_FOLDS"
 
 os.makedirs(save_base, exist_ok=True)
 

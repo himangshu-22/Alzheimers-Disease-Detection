@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import joblib
@@ -15,7 +16,8 @@ from xgboost import XGBClassifier
 # =====================================================
 # DATASET PATH
 # =====================================================
-base_path = r"D:\alzymerproject\Dataset\Final dataset"
+PROJECT_DIR = Path(__file__).resolve().parent
+base_path = PROJECT_DIR / "Dataset" / "Final dataset"
 
 folders = {
     "2-Mild": 0,
@@ -177,12 +179,12 @@ print(
 # =====================================================
 joblib.dump(
     model,
-    r"D:\ADProject2\stage2_xgboost_model.pkl"
+    PROJECT_DIR / "stage2_xgboost_model.pkl"
 )
 
 joblib.dump(
     scaler,
-    r"D:\ADProject2\stage2_scaler.pkl"
+    PROJECT_DIR / "stage2_scaler.pkl"
 )
 
 print("\n💾 MODEL SAVED")

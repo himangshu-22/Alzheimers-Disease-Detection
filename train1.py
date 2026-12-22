@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import numpy as np
 
 from sklearn.utils import resample
@@ -17,7 +18,8 @@ from collections import Counter
 # =====================================================
 # FOLDS BASE PATH
 # =====================================================
-base_path = r"D:\ADProject2\CV_FOLDS"
+PROJECT_DIR = Path(__file__).resolve().parent
+base_path = PROJECT_DIR / "CV_FOLDS"
 
 # =====================================================
 # STORE ALL FOLD ACCURACIES
@@ -355,4 +357,4 @@ for i, acc in enumerate(
 print(
     f"\n🔥 Final Average Accuracy: "
     f"{final_cv_acc * 100:.2f}%"
-)0
+)

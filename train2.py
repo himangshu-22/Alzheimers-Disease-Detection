@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import numpy as np
 
 from sklearn.preprocessing import StandardScaler
@@ -14,7 +15,8 @@ from collections import Counter
 # =====================================================
 # FOLDS PATH
 # =====================================================
-base_path = r"D:\ADProject2\CV_FOLDS_M2"
+PROJECT_DIR = Path(__file__).resolve().parent
+base_path = PROJECT_DIR / "CV_FOLDS_M2"
 
 # =====================================================
 # STORE ACCURACIES
