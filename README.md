@@ -1,6 +1,6 @@
 # EEG Lab | Alzheimer’s EEG classification
 
-**[Try the live demo](https://eeg-lab-himangshu.goldentoad8193.chatgpt.site)** · [Download sample 02](demo/sample_02.csv)
+**[Try the live demo](https://himangshu-22.github.io/Alzheimers-Disease-Detection/)** · [Download sample 02](demo/sample_02.csv)
 
 Explore a two-stage XGBoost classifier using four synthetic EEG recordings. Choose a sample, play the signal, inspect its features and export a window-by-window voting report. The public demo runs in the browser and has no upload form.
 

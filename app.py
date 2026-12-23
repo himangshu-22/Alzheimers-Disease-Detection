@@ -10,7 +10,7 @@ from eeg_pipeline import ARTIFACTS, COLUMNS, classify, features, read_table, rep
 
 BASE = Path(__file__).resolve().parent
 DEMO = BASE / "demo"
-LIVE = "https://eeg-lab-himangshu.goldentoad8193.chatgpt.site"
+LIVE = "https://himangshu-22.github.io/Alzheimers-Disease-Detection/"
 st.set_page_config(page_title="EEG Lab | Alzheimer's classification", page_icon="〽️", layout="wide")
 
 
